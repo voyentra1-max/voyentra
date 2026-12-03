@@ -25,6 +25,19 @@ Customers receive three package options:
 - Supplier API and commercial agreement compliance.
 - Production infrastructure isolated from developer workstations.
 
+## Application Environments
+
+Voyentra maintains two permanent application environments initially:
+
+- **Development:** Local Docker Compose environment using non-production data and credentials.
+- **Production:** Separately managed live infrastructure with isolated databases, storage, credentials and secrets.
+
+Automated testing runs through GitHub Actions using isolated, disposable resources where required. CI testing is not a permanent application environment.
+
+Permanent QA and staging environments are deferred until justified by operational requirements and approved through an Architecture Decision Record.
+
+See [ADR-0003](docs/architecture/adr/0003-environment-strategy.md) for the accepted environment strategy.
+
 ## Repository Structure
 
 | Path              | Purpose                             |
