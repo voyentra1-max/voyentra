@@ -8,7 +8,7 @@
     "pnpm": ">=12.25.1 <13"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.9"
   },
   "scripts": {
     "check:api": "uv lock --check && uv run pytest && uv run ruff check apps/api tests && uv run ruff format --check apps/api tests && uv run mypy apps/api",
