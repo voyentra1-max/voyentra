@@ -1,0 +1,18 @@
+FROM node:26.14-bookworm-slim
+
+RUN npm install --global pnpm@12.25.1
+
+WORKDIR /workspace
+
+RUN mkdir -p \
+    /workspace/node_modules \
+    /workspace/apps/web/node_modules \
+    /workspace/apps/web/.next \
+    /home/node/.local/share/pnpm/store \
+    && chown -R node:node /workspace /home/node/.local
+
+USER node
+
+EXPOSE 3000
+
+CMD ["pnpm", "--filter", "web", "dev", "--hostname", "0.0.0.0"]
