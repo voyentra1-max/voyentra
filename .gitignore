@@ -1,0 +1,73 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+/credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Node.js
+node_modules/
+.next/
+.nuxt/
+.turbo/
+coverage/
+.pnpm-store/
+
+# TypeScript
+*.tsbuildinfo
+
+# Databases and runtime data (repository-root directories only)
+*.db
+*.sqlite
+*.sqlite3
+/data/
+/uploads/
+/storage/
+/logs/
+*.log
+
+# AI models and datasets
+models/
+weights/
+checkpoints/
+datasets/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Docker and local development
+.docker/
+docker-data/
+*.pid
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Test and temporary files
+.coverage
+htmlcov/
+tmp/
+temp/

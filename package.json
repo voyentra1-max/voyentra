@@ -1,0 +1,17 @@
+{
+  "name": "voyentra",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=26.14.0 <27",
+    "pnpm": ">=12.25.1 <13"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  },
+  "scripts": {
+    "check:api": "uv lock --check && uv run pytest && uv run ruff check apps/api tests && uv run ruff format --check apps/api tests && uv run mypy apps/api",
+    "check:web": "pnpm --filter web run lint && pnpm --filter web run typecheck && pnpm --filter web run build"
+  }
+}
