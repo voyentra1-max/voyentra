@@ -12,6 +12,6 @@
   },
   "scripts": {
     "check:api": "uv lock --check && uv run pytest && uv run ruff check apps/api tests && uv run ruff format --check apps/api tests && uv run mypy apps/api",
-    "check:web": "pnpm --filter web run lint && pnpm --filter web run typecheck && pnpm --filter web run build"
+    "check:web": "pnpm --filter web run lint && pnpm --filter web run typecheck && pnpm --filter web run test:env && pnpm --filter web run build"
   }
 }
