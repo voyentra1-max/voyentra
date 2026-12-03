@@ -179,7 +179,42 @@ must be tested. Destructive migrations require a recovery plan.
 - Do not copy production customer data into development environments
   without approved sanitization.
 
-## 12. Deployment Evolution
+## 12. Environment Strategy
+
+Voyentra maintains two permanent application environments initially:
+
+### Development
+- Runs locally using Docker Compose.
+- Uses a dedicated local database and development-only credentials.
+- Uses synthetic or non-production data.
+- Uses supplier and payment-provider sandbox integrations wherever available.
+- Must never contain production secrets.
+
+### Production
+- Runs on separately managed production infrastructure.
+- Uses a separate database, storage, credentials and secrets.
+- Handles real customer data and live supplier/payment operations.
+- Is not hosted on or dependent on the developer workstation.
+- Access is restricted and auditable.
+
+### CI testing
+- GitHub Actions executes automated checks and tests using isolated,
+  disposable resources where required.
+- CI test resources are not a permanent application environment.
+- CI must never access production databases, credentials or customer data.
+- Temporary test resources must be discarded after the workflow completes.
+
+A permanent QA or staging environment is deferred. It may be introduced
+only when justified by operational requirements and approved through an ADR.
+
+Environment-specific configuration is injected at runtime or deployment.
+Backend configuration uses Pydantic Settings; frontend configuration uses
+appropriately scoped Next.js environment variables. Public frontend variables
+must never contain secrets.
+
+See ADR-0003 for the accepted environment decision.
+
+## 13. Deployment Evolution
 
 Initial deployment remains simple and cost-efficient.
 
@@ -195,7 +230,7 @@ These are not initial infrastructure requirements.
 Microservices, Kubernetes, Kafka, Redis and dedicated model servers
 remain deferred until measurable requirements justify their cost.
 
-## 13. Target Repository Organization
+## 14. Target Repository Organization
 
 The intended repository structure is:
 
@@ -235,7 +270,7 @@ tests/
 Directories and modules are introduced when implementation begins,
 not created speculatively.
 
-## 14. Architecture Change Control
+## 15. Architecture Change Control
 
 Significant architectural decisions must be recorded as ADRs.
 

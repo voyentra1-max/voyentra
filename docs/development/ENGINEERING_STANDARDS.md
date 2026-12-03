@@ -154,7 +154,9 @@
 - Apply appropriate rate limits.
 - Avoid logging passwords, tokens, payment credentials or sensitive personal information.
 - Review dependency vulnerabilities regularly.
-- Keep development, staging and production credentials separate.
+- Maintain separate Development and Production credentials and secrets.
+- Never store Production secrets on the Development workstation.
+- CI must use isolated test credentials and disposable resources, never Production credentials or data.
 - Protect GitHub repositories and deployment credentials.
 - Never commit `.env` files or private keys.
 
@@ -238,7 +240,10 @@ Both commands must pass before changes are considered ready for merging.
 ## 14. Infrastructure and Deployment
 
 - Use Docker and Docker Compose for local development.
-- Keep development, staging and production environments logically separated.
+- Maintain exactly two permanent application environments initially: Development and Production.
+- Development runs locally; Production runs on separately managed infrastructure.
+- Automated CI testing uses isolated, disposable resources and is not a permanent environment.
+- Do not provision permanent QA or staging infrastructure unless justified and approved through an ADR.
 - Never use the development workstation as production infrastructure.
 - Store deployment configuration in version control.
 - Keep secrets outside source control.

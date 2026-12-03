@@ -37,7 +37,10 @@ Access PostgreSQL with `docker compose exec db sh`, then run `psql -U "$POSTGRES
 - Keep `.env` permissions restricted with `chmod 600 .env`.
 - Use `.env.example` only as a placeholder template.
 - Keep development ports bound to localhost.
-- Use separate credentials for development, staging and production.
+- This local Compose stack is the Development environment only.
+- Production uses separate infrastructure, database, credentials, secrets and storage.
+- Never place Production credentials or real customer data in this local environment.
+- CI testing uses isolated, disposable resources; it is not a third permanent environment.
 
 ## Troubleshooting
 - Inspect containers: `docker compose ps`
@@ -47,4 +50,4 @@ Access PostgreSQL with `docker compose exec db sh`, then run `psql -U "$POSTGRES
 - Rebuild web: `docker compose build web`
 
 ## Scope
-This is a local development configuration, not a production deployment. Production requires hardened images, separate configuration, secrets management, database backups, monitoring, deployment controls and rollback procedures.
+This Compose configuration is exclusively for the permanent Development environment, not Production. Production requires separately managed infrastructure, hardened images, isolated configuration and secrets, database backups, monitoring, deployment controls and rollback procedures. Automated CI tests use disposable resources and do not constitute a permanent QA or staging environment.

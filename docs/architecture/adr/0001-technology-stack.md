@@ -72,3 +72,9 @@ The architecture must be reviewed when actual traffic, supplier integration comp
 ## Approval
 
 Approved as Voyentra's initial engineering technology baseline.
+
+## Supersession Note
+
+The environment-separation requirement in Architectural Principle 9 is superseded by ADR-0003, which establishes Development and Production as the two permanent application environments initially. Automated CI testing uses isolated, disposable resources and does not constitute a permanent environment.
+
+All other decisions in this ADR remain accepted.
