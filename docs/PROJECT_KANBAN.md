@@ -78,7 +78,7 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.03 | Coding standards and tooling | Complete | Backend/frontend standards and quality-check entry points established. |
 | M2.04 | Branching and pull requests | Operational | Feature-branch and PR workflow documented. Native branch protection is unavailable under the current private-repository plan. |
 | M2.05 | Docker development workflow | Complete | Local API, web and PostgreSQL services, persistence, health checks and hot reload verified. |
-| M2.06 | Environment separation | In Progress | Two-environment policy and documentation merged; backend configuration implemented and locally verified; frontend, isolation and operational controls remain. |
+| M2.06 | Environment separation | In Progress | Two-environment policy and documentation merged; backend configuration merged; frontend implementation and local verification complete, PR pending; isolation and operational controls remain. |
 | M2.07 | CI/CD pipeline | In Progress | Initial GitHub Actions quality-check workflow operational; controlled Production deployment remains pending. |
 | M2.08 | Automated testing | In Progress | Initial API health integration test exists; broader test coverage remains pending. |
 | M2.09 | Secrets management | Not Started | Establish secure Development and Production secret handling. |
@@ -96,8 +96,8 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 |---|---|---|
 | M2.06.01 | Approve and document two-environment strategy | Complete |
 | M2.06.02 | Align architecture, README and engineering standards | Complete |
-| M2.06.03 | Implement backend environment configuration and validation | In Progress — implementation and local verification complete; PR and merge pending |
-| M2.06.04 | Implement frontend environment configuration and validation | Not Started |
+| M2.06.03 | Implement backend environment configuration and validation | Complete |
+| M2.06.04 | Implement frontend environment configuration and validation | In Progress — implementation and local verification complete; PR pending |
 | M2.06.05 | Validate Development/Production isolation requirements | Not Started |
 | M2.06.06 | Document environment setup and operational controls | Not Started |
 

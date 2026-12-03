@@ -57,6 +57,8 @@ services:
     init: true
     environment:
       NODE_ENV: development
+      VOYENTRA_ENV: development
+      VOYENTRA_DEBUG: "false"
       NEXT_TELEMETRY_DISABLED: "1"
 
     entrypoint: ["/bin/sh", "/workspace/scripts/docker/web-entrypoint.sh"]
