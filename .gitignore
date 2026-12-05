@@ -24,6 +24,8 @@ build/
 # Node.js
 node_modules/
 .next/
+.out/
+/apps/web/out/
 .nuxt/
 .turbo/
 coverage/
