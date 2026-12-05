@@ -517,7 +517,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md",
-          "description": "Dependency update automation verified; PRs #12 and #15 merged after required checks passed. Production Pages deployment succeeded; PRs #13, #14 and #16 remain open."
+          "description": "Dependency automation verified; PRs #12, #15 and #16 merged after required checks passed. Production Pages deployments succeeded; PRs #13 and #14 remain open."
         }
       ],
       "source": {
@@ -528,7 +528,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "The weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions update configuration is merged to main; vulnerability alerts and Dependabot security updates are enabled. The first update run created PRs #12\u2013#16, and backend/frontend required CI checks passed on all five. PR #12 was squash-merged as 552951a and PR #15 as 5a35078; the production Pages deployment for #15 succeeded. PRs #13, #14 and #16 remain open for human review. Auto-merge is disabled. See docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md."
+      "notes": "The weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions update configuration is merged to main; vulnerability alerts and Dependabot security updates are enabled. The first update run created PRs #12\u2013#16, and backend/frontend required CI checks passed on all five. PR #12 was squash-merged as 552951a, PR #15 as 5a35078, and PR #16 as 94316fd; the production Pages deployments for #15 and #16 succeeded. PRs #13 and #14 remain open for human review. Auto-merge is disabled. See docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md."
     },
     {
       "id": "M2.15",
