@@ -196,7 +196,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.06-low-cost-static-launch-2026-12-06.md",
-          "description": "Static site export builds successfully; production application infrastructure and runtime isolation remain unprovisioned."
+          "description": "Cloudflare Pages static preview is live; production application infrastructure and runtime isolation remain unprovisioned."
         }
       ],
       "source": {
@@ -207,7 +207,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "The current brochure page builds as static content and has a zero-monthly-hosting-cost Cloudflare Pages path. Production API/database infrastructure and DEV/PROD runtime isolation remain unprovisioned; see docs/development/LOW_COST_LAUNCH.md."
+      "notes": "The informational brochure page is live at https://voyentra.pages.dev/ on Cloudflare Pages. Production API/database infrastructure and DEV/PROD runtime isolation remain unprovisioned; see docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.07",
@@ -247,7 +247,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.07-static-launch-path-2026-12-06.md",
-          "description": "Static export build and low-cost hosting path are documented; no public deployment or application backend was activated."
+          "description": "Initial Cloudflare Pages deployment from main is verified, and the PR preview on #14 succeeded; automatic production redeployment after later main merges remains to be verified."
         }
       ],
       "source": {
@@ -258,7 +258,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "CI quality jobs and main branch protection remain operational. A static export path for the informational page is verified but has not been deployed; the production API, database, transactional services, and their safeguards remain deferred. See docs/development/LOW_COST_LAUNCH.md."
+      "notes": "CI quality jobs and main branch protection remain operational, and the informational static page is live on Cloudflare Pages. The Cloudflare Pages pull-request preview succeeded on PR #14; automatic production redeployment after later main merges remains to be verified. The production API, database, and transactional services remain deferred. See docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.08",
@@ -308,7 +308,7 @@
       "title": "Secrets management",
       "description": "Complete and maintain the repository workstream for secrets management in accordance with the canonical project tracker.",
       "priority": "CRITICAL",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.06"
@@ -323,6 +323,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/development/SECRETS_MANAGEMENT.md",
+          "description": "Initial handling policy recorded; local .env ignore/permissions and static-site no-secret boundary reviewed without reading credential values."
         }
       ],
       "source": {
@@ -332,7 +337,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Initial policy and workstation checks are recorded in docs/development/SECRETS_MANAGEMENT.md. The local .env is ignored, untracked, and mode 600; no values were inspected. The static Pages site requires no credentials. Provider-specific server-side storage, access controls, rotation, and recovery remain pending until an approved backend feature needs them."
     },
     {
       "id": "M2.10",
@@ -341,7 +347,7 @@
       "title": "Database migrations and backups",
       "description": "Complete and maintain the repository workstream for database migrations and backups in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.05",
@@ -357,6 +363,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/development/DATABASE_MIGRATIONS_AND_BACKUPS.md",
+          "description": "Initial migration, backup, and recovery policy recorded; no application migrations or Production database/restore workflow is claimed."
         }
       ],
       "source": {
@@ -366,7 +377,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "The initial no-cost workflow and current limitations are recorded in docs/development/DATABASE_MIGRATIONS_AND_BACKUPS.md. Alembic is a dependency, but no migration config/revisions or database persistence integration exists. The local Compose volume is persistent storage, not an independent backup. Production backup and restore implementation waits for an approved database service."
     },
     {
       "id": "M2.11",
@@ -485,7 +497,7 @@
       "title": "Dependency and security updates",
       "description": "Complete and maintain the repository workstream for dependency and security updates in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETE",
       "authority": "APPROVED",
       "dependencies": [
         "M2.03",
@@ -505,7 +517,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md",
-          "description": "Dependabot configuration and GitHub vulnerability/security update settings readback recorded; first scheduled update remains pending."
+          "description": "Dependency automation verified; PRs #12, #15, #16, and #14 merged after required checks passed. PR #14 Cloudflare preview and post-merge main CI passed; PR #13 remains open, deferred pending a verified PostgreSQL major-version migration plan."
         }
       ],
       "source": {
@@ -516,7 +528,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "Weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions updates are configured; GitHub vulnerability alerts and Dependabot security updates are enabled. M2.14 remains in progress until configuration is merged and a Dependabot update run or pull request is verified. See docs/development/DEPENDENCY_UPDATES.md."
+      "notes": "The weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions update configuration is merged to main; vulnerability alerts and Dependabot security updates are enabled. PRs #12, #15, #16, and #14 were merged after required CI checks passed. PR #14 also passed its Cloudflare Pages preview, and post-merge main CI passed in run 47579303173. PR #13 (PostgreSQL 18 to 19) remains open and deferred pending a verified data migration plan. Auto-merge is disabled. See docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md."
     },
     {
       "id": "M2.15",

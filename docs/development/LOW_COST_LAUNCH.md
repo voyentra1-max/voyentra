@@ -1,6 +1,6 @@
 # Low-Cost Launch Path
 
-**Status:** Prepared for a static public preview
+**Status:** Static public preview deployed
 **Owner:** Project Owner / Principal Technology Architect
 **Reviewed:** 6 December 2026
 
@@ -19,11 +19,11 @@ The repository supports a separate static-export build by setting `VOYENTRA_STAT
 - Framework preset: **Next.js (Static HTML Export)**
 - Production branch: `main`
 - Root directory: `/`
-- Build command: `VOYENTRA_ENV=production VOYENTRA_DEBUG=false VOYENTRA_STATIC_EXPORT=true pnpm --filter web run build`
+- Build environment variable: `SKIP_DEPENDENCY_INSTALL=1` (prevents Cloudflare from trying to install the repository as a Python package)
+- Build command: `pnpm install --frozen-lockfile && VOYENTRA_ENV=production VOYENTRA_DEBUG=false VOYENTRA_STATIC_EXPORT=true pnpm --filter web run build`
 - Build output directory: `apps/web/out`
-- Install command: `pnpm install --frozen-lockfile`
 
-Enable GitHub integration for the repository to get preview deployments for pull requests and automatic production builds from `main`. Keep all backend, database, payment, and supplier credentials out of this static project; it does not need any secrets.
+The GitHub-connected Pages project `voyentra` is deployed at [voyentra.pages.dev](https://voyentra.pages.dev/) from `main` commit `3536b818318bba752ffe333e4897a15ac11ede49` (6 December 2026). The initial build failed because Cloudflare automatically ran `pip install .` against the repository's monorepo root. The documented skip-install variable and explicit frozen pnpm install resolved the issue. Keep all backend, database, payment, and supplier credentials out of this static project; it does not need any secrets.
 
 ## Scope before public announcement
 
@@ -38,7 +38,7 @@ The generated page is only a placeholder for the future service. Before announci
 
 ## Deployment boundary
 
-The static build is prepared in the repository, but the public site is not deployed. Cloudflare account access and repository integration are required to create the Pages project. Any later paid service must be reviewed against a stated monthly budget before activation.
+The informational static page is publicly deployed at the `pages.dev` address above. This does not deploy a production application: there is still no API, database, account system, trip search, supplier offer, booking, payment, or customer-data workflow. The public page must not be described as a working booking platform. A custom domain is optional. Any later paid service must be reviewed against a stated monthly budget before activation.
 
 ## Provider documentation
 
