@@ -144,17 +144,17 @@ A check must not be marked as passed unless it has actually executed successfull
 
 ## 9. Branch Protection
 
-Branch protection will be enabled after the CI workflow has been implemented and verified.
+Branch protection was enabled for `main` on 6 December 2026 after the CI workflow passed on a pull request.
 
-Planned protections:
+Active protections:
 - Require pull requests before merging.
-- Require all designated CI checks to pass.
-- Require branches to be up to date before merging, where practical.
-- Block force pushes.
-- Block branch deletion for `main`.
+- Require the `Backend Quality Checks` and `Frontend Quality Checks` status checks to pass.
+- Require branches to be up to date before merging.
+- Block force pushes, including for administrators.
+- Block branch deletion.
 - Do not require a second-person approval during the single-developer phase.
 
-The exact protection configuration will be verified against the GitHub account and repository capabilities before activation.
+The active configuration was verified through the GitHub repository API. Reassess approval requirements and code-owner rules when additional developers join.
 
 ## 10. Emergency Changes
 

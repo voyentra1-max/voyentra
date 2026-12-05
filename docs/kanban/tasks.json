@@ -232,6 +232,11 @@
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.07-ci-run-47562510686.md",
           "description": "Hosted backend and frontend CI jobs passed in GitHub Actions run 47562510686."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.07-main-branch-protection-2026-12-06.md",
+          "description": "Hosted CI passed and active main branch protections were verified."
         }
       ],
       "source": {
@@ -241,7 +246,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "CI quality jobs and main branch protection are operational and verified. Controlled Production deployment and related operational safeguards remain deferred; see docs/kanban/evidence/M2.07-main-branch-protection-2026-12-06.md."
     },
     {
       "id": "M2.08",
@@ -267,6 +273,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.08-test-baseline-2026-12-06.md",
+          "description": "21-test baseline, API coverage gate, static checks, and deferred test plan recorded."
         }
       ],
       "source": {
@@ -276,7 +287,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Testing foundation established: 21 tests pass and API coverage is 100% across the current 35 statements, with a 90% CI floor. Product/domain tests remain future work as features are implemented; see docs/development/TESTING_STRATEGY.md."
     },
     {
       "id": "M2.09",
