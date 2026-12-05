@@ -20,6 +20,8 @@ dev = [
     "ruff",
     "mypy",
     "httpx2>=2.17.0",
+    "jsonschema>=4.26,<5",
+    "referencing>=0.35,<1",
 ]
 
 [tool.uv]
@@ -46,7 +48,7 @@ indent-style = "space"
 
 [tool.pytest.ini_options]
 pythonpath = ['apps/api']
-testpaths = ['tests/unit', 'tests/integration']
+testpaths = ['tests/unit', 'tests/integration', 'tests/kanban']
 python_files = ['test_*.py']
 addopts = '-ra --strict-markers --strict-config -W error'
 

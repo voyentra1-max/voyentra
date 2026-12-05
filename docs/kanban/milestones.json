@@ -1,0 +1,106 @@
+{
+  "project": "VOYENTRA",
+  "version": "1.0",
+  "authority_note": "M1 and M2 statuses are governed by docs/PROJECT_KANBAN.md. M3-M11 are proposed future milestones and are not approved for execution.",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Workstation and Infrastructure",
+      "authority": "APPROVED",
+      "status_source": "docs/PROJECT_KANBAN.md",
+      "execution_gate": "Complete",
+      "description": "Development workstation, encrypted storage, engineering toolchain, security baseline and verified backup.",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "M2",
+      "name": "Codebase and Release Management",
+      "authority": "APPROVED",
+      "status_source": "docs/PROJECT_KANBAN.md",
+      "execution_gate": "In Progress",
+      "description": "Complete the engineering foundation while formalising business analysis, product scope, travel operating model and requirements.",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "M3",
+      "name": "Business Discovery and Product Definition",
+      "authority": "PROPOSED",
+      "status": "NOT_STARTED",
+      "status_source": "docs/kanban/milestones.json",
+      "execution_gate": "Business discovery and product definition baseline reviewed and approved before M4 execution.",
+      "description": "Define Voyentra business vision, target segments, value proposition, supplier-neutral service model, MVP scope, customer operating model, commercial assumptions, KPIs, regulatory assumptions and approved business/requirements baseline."
+    },
+    {
+      "id": "M4",
+      "name": "Core Platform and Product Development",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until M2 handover approval",
+      "description": "Build the modular-monolith platform, customer identity, travel requests, itinerary, quotation, pricing, booking and administration foundations.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M5",
+      "name": "Agentic AI Architecture and Governance",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Build governed AI orchestration, specialist research, recommendation, evidence, evaluation, security and human-approval capabilities.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M6",
+      "name": "Supplier Integrations and Booking Operations",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Establish supplier due diligence, compliant integrations, price and availability verification, booking orchestration, exception handling and reconciliation.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M7",
+      "name": "Business, Legal, Finance and Compliance",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Establish corporate governance, travel regulatory review, contracts, privacy, tax, accounting, payment controls, insurance and unit economics.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M8",
+      "name": "Website, UX and Customer Experience",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Deliver brand, accessible website, customer journeys, quote comparison, payment experience, notifications and customer support.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M9",
+      "name": "Quality Engineering, Security and Validation",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Validate functional quality, security, privacy, performance, resilience, AI factuality, booking/payment failures, UAT and recovery.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M10",
+      "name": "Production Readiness, Controlled Pilot and Launch",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Blocked until prior milestone approval",
+      "description": "Prepare secured production infrastructure, operational controls, supplier and payment readiness, controlled pilot, go/no-go and phased launch.",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "M11",
+      "name": "Production Operations, Maintenance and Evolution",
+      "authority": "PROPOSED",
+      "status_source": null,
+      "execution_gate": "Ongoing after launch approval",
+      "description": "Operate and improve the service through monitoring, incidents, maintenance, customer and supplier operations, analytics, continuity and lifecycle management.",
+      "status": "NOT_STARTED"
+    }
+  ]
+}

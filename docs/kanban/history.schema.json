@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voyentra.local/schemas/kanban-history-event.schema.json",
+  "title": "Voyentra Kanban History Event",
+  "description": "Append-only audit event for an authorised task or milestone change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "schema_version",
+    "occurred_at",
+    "event_type",
+    "record_type",
+    "record_id",
+    "field",
+    "previous_value",
+    "new_value",
+    "reason",
+    "actor",
+    "evidence",
+    "git_reference"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "FIELD_UPDATED",
+        "STATUS_CHANGED",
+        "AUTHORITY_CHANGED",
+        "CORRECTION_RECORDED"
+      ]
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "TASK",
+        "MILESTONE"
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous_value": {},
+    "new_value": {},
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "git_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

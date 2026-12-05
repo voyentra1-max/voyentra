@@ -1,0 +1,89 @@
+{
+  "baseline_id": "94f50f2d-6445-4df1-900c-9d72a2005e9a",
+  "schema_version": "1.0.0",
+  "baseline_type": "INITIAL_CANONICAL_KANBAN_SNAPSHOT",
+  "established_at": "2026-12-04T20:06:52Z",
+  "established_by": "Project Owner-authorised WP8-I controlled transition",
+  "approval_reference": "Explicit Project Owner authorisation for WP8-I under ADR-0004 (2026-12-05 conversation)",
+  "migration_reference": "roadmap-migration-design-v3; WP8-A/B accepted candidate; WP8-H readiness evidence",
+  "source_git_reference": "870b7b6950a08729e20c0d2ff94d3b8ae6c4a342",
+  "record_counts": {
+    "tasks": 332,
+    "milestones": 11
+  },
+  "files": [
+    {
+      "path": "docs/kanban/baseline-snapshots/tasks.json",
+      "sha256": "67c4aa6e97cd39a36aa433065523cdd3b7b007fe6d9032b171fbf865250fe3a8",
+      "bytes": 474940,
+      "record_count": 332
+    },
+    {
+      "path": "docs/kanban/baseline-snapshots/milestones.json",
+      "sha256": "ed2f80f5f4595df154aed6b0369d078e8ccb8f4f85df0de885ebaf28fe72200f",
+      "bytes": 4840,
+      "record_count": 11
+    },
+    {
+      "path": "docs/kanban/baseline.schema.json",
+      "sha256": "75a66e182301c60ec3b0935b957d0e585c6b57d6904aa05b0ca52a794c656450",
+      "bytes": 3091
+    },
+    {
+      "path": "docs/kanban/history.schema.json",
+      "sha256": "4c2d418501ebae0bb5472f096643a2048c7528c2aa90245ad397d9977e5fb346",
+      "bytes": 1715
+    },
+    {
+      "path": "tools/validate_kanban_transition.py",
+      "sha256": "4d2639e2beb3c5b9180e3a1fb9256d28bdb8ae779d132cb2efeb6348e3333737",
+      "bytes": 8950
+    },
+    {
+      "path": "tools/validate_kanban.py",
+      "sha256": "f4a7751070fa1c2ae58f82d8875da9f64f336e83096dd12e9faa3aa0ba13b588",
+      "bytes": 12540
+    },
+    {
+      "path": "docs/kanban/legacy-dashboard-mapping.json",
+      "sha256": "8a0ac92ede18be36a8f53796c8d93d36a3c56bf4917f26bdbbe5f8f0a9f6ea06",
+      "bytes": 28563
+    },
+    {
+      "path": "tools/voyentra_markdown_renderer_v3.py",
+      "sha256": "21dbbced47e1ba7e86f3a36fa4bf1a3ba8522c2876d66431b8d6b16f2af93b81",
+      "bytes": 18067
+    },
+    {
+      "path": "tools/render_kanban.py",
+      "sha256": "24d1bc45dc122e0283557926335ed7de6a9578c7f213b1c2302114a15eb7f032",
+      "bytes": 4757
+    },
+    {
+      "path": "docs/kanban/tasks.json",
+      "sha256": "67c4aa6e97cd39a36aa433065523cdd3b7b007fe6d9032b171fbf865250fe3a8",
+      "bytes": 474940,
+      "record_count": 332
+    },
+    {
+      "path": "docs/kanban/milestones.json",
+      "sha256": "ed2f80f5f4595df154aed6b0369d078e8ccb8f4f85df0de885ebaf28fe72200f",
+      "bytes": 4840,
+      "record_count": 11
+    },
+    {
+      "path": "docs/PROJECT_KANBAN.md",
+      "sha256": "bee41056f1bfa9aa426becae52f0fdda873f72c9bdb3462cd9729d67133c7a80",
+      "bytes": 55300
+    }
+  ],
+  "generator": {
+    "version": "WP8-C v3 accepted renderer + canonical publication adapter v1",
+    "source_sha256": "24d1bc45dc122e0283557926335ed7de6a9578c7f213b1c2302114a15eb7f032"
+  },
+  "validator": {
+    "version": "WP8-G transition validator",
+    "source_sha256": "4d2639e2beb3c5b9180e3a1fb9256d28bdb8ae779d132cb2efeb6348e3333737"
+  },
+  "history_initial_state": "ZERO_BYTE_FILE_AT_BASELINE_CREATION"
+}

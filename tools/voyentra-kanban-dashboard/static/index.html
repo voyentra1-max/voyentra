@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voyentra Master Kanban</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#edf2ff;
+font:14px/1.5 system-ui,sans-serif}
+header{padding:25px 4%;background:#121c30;
+border-bottom:1px solid #293650}
+h1{margin:0;font-size:26px}
+.subtitle{color:#9baac3}
+main{max-width:1550px;margin:auto;padding:25px 3%}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:#131d31;border:1px solid #293650;
+border-radius:12px;padding:16px}
+.stat strong{display:block;font-size:27px}
+.stat span,.muted{color:#9baac3}
+h2{font-size:19px;margin-top:30px}
+.milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+gap:10px;margin:15px 0}
+input,select{padding:11px;background:#19263c;
+border:1px solid #34445f;color:white;border-radius:8px}
+.tablewrap{overflow:auto;border:1px solid #293650;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #293650}
+th{background:#19263c;color:#aebdd5;font-size:11px}
+td{font-size:12px;vertical-align:top}
+.id{font-family:monospace;color:#8bb8ff;white-space:nowrap}
+.pill{display:inline-block;padding:3px 8px;border-radius:15px;
+background:#293650;font-size:10px}
+.approved{color:#73d5c2}
+.proposed{color:#f3c878}
+.notice{margin:20px 0;padding:13px;background:#302919;
+border:1px solid #66552d;border-radius:8px;color:#f3d99e}
+details{max-width:500px}
+summary{cursor:pointer;color:#8bb8ff}
+.detail{color:#aebdd5;white-space:normal}
+.footer{margin-top:20px;color:#9baac3;font-size:11px}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.milestones{grid-template-columns:1fr}
+.controls{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Voyentra Master Kanban</h1>
+<div class="subtitle">
+Project delivery · Full roadmap · Engineering governance
+</div>
+</header>
+
+<main>
+<div id="error"></div>
+<div class="stats" id="stats"></div>
+
+<div class="notice">
+READ ONLY — Approved task statuses remain governed by
+docs/PROJECT_KANBAN.md. Proposed work is not approved for execution.
+Milestone completion is never inferred automatically.
+</div>
+
+<h2>Milestone Overview</h2>
+<div class="milestones" id="milestones"></div>
+
+<h2>Complete Task Register</h2>
+
+<div class="controls">
+<input id="search" placeholder="Search tasks, IDs or descriptions">
+<select id="milestoneFilter">
+<option value="">All milestones</option>
+</select>
+<select id="authorityFilter">
+<option value="">All authority</option>
+<option>APPROVED</option>
+<option>PROPOSED</option>
+</select>
+<select id="statusFilter">
+<option value="">All statuses</option>
+<option value="COMPLETE">Complete</option>
+<option value="IN_PROGRESS">In progress</option>
+<option value="NOT_STARTED">Open (not started)</option>
+<option value="OPERATIONAL">Operational</option>
+</select>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>Task</th><th>Milestone</th>
+<th>Authority</th><th>Status</th><th>Priority</th><th>Details</th>
+</tr>
+</thead>
+<tbody id="tasks"></tbody>
+</table>
+</div>
+
+<div class="footer" id="resultCount"></div>
+
+<h2>Legacy Dashboard References</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Legacy ID</th><th>Original title</th>
+<th>Original status</th><th>Relationship</th>
+<th>Mapped IDs</th><th>Review</th>
+</tr>
+</thead>
+<tbody id="legacy"></tbody>
+</table>
+</div>
+
+<div class="footer" id="updated"></div>
+</main>
+
+<script>
+let DATA;
+
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+
+const arr = v => Array.isArray(v) ? v : [];
+
+function stat(name,value){
+return `<div class="card stat">
+<strong>${esc(value)}</strong><span>${esc(name)}</span></div>`;
+}
+
+function details(t){
+const sections = [
+["Description",t.description],
+["Dependencies",arr(t.dependencies).join(", ") || "None recorded"],
+["Acceptance criteria",arr(t.acceptance_criteria).join("\n• ") || "None recorded"],
+["Evidence",JSON.stringify(t.evidence || [])],
+["Notes",t.notes],
+["Source",JSON.stringify(t.source)]
+];
+
+return `<details><summary>View details</summary>
+<div class="detail">${sections.map(([k,v]) =>
+`<p><b>${esc(k)}:</b><br>${esc(v || "Not recorded")}</p>`
+).join("")}</div></details>`;
+}
+
+function displayStatus(status){
+const labels={
+COMPLETE:"Complete",
+IN_PROGRESS:"In progress",
+NOT_STARTED:"Open",
+OPERATIONAL:"Operational"
+};
+return labels[status] || status;
+}
+
+function render(){
+const c=DATA.counts;
+const taskStatusCount=status=>DATA.tasks.filter(t=>t.status===status).length;
+
+document.getElementById("stats").innerHTML=[
+stat("Milestones",c.milestones),
+stat("Task records",c.tasks),
+stat("Complete",taskStatusCount("COMPLETE")),
+stat("In progress",taskStatusCount("IN_PROGRESS")),
+stat("Open (not started)",taskStatusCount("NOT_STARTED")),
+stat("Approved records",c.approved),
+stat("Proposed records",c.proposed),
+stat("Legacy references",c.legacy)
+].join("");
+
+const mf=document.getElementById("milestoneFilter");
+
+document.getElementById("milestones").innerHTML=
+DATA.milestones.map(m=>{
+const id=m.id || m.milestone_id;
+const name=m.name || m.title || m.milestone_name || id;
+const related=DATA.tasks.filter(t=>t.milestone_id===id);
+const approved=related.filter(t=>t.authority==="APPROVED").length;
+const proposed=related.filter(t=>t.authority==="PROPOSED").length;
+
+mf.insertAdjacentHTML("beforeend",
+`<option value="${esc(id)}">${esc(id)} · ${esc(name)}</option>`);
+
+return `<div class="card">
+<b>${esc(id)} · ${esc(name)}</b>
+<p class="muted">${related.length} records ·
+${approved} approved · ${proposed} proposed</p>
+<span class="pill ${m.authority==="APPROVED"?"approved":"proposed"}">
+${esc(m.authority || "ROADMAP")}</span>
+<p class="muted">Status: ${esc(m.status || "Not baselined")}</p>
+</div>`;
+}).join("");
+
+renderTasks();
+
+document.getElementById("legacy").innerHTML=
+DATA.legacy.map(r=>`<tr>
+<td class="id">${esc(r.legacy_id)}</td>
+<td>${esc(r.legacy_title)}</td>
+<td>${esc(r.legacy_status)}</td>
+<td>${esc(r.relationship_type || "PENDING")}</td>
+<td>${esc(arr(r.mapped_task_ids).join(", ") || "—")}</td>
+<td>${esc(r.review_status || r.mapping_status)}</td>
+</tr>`).join("");
+
+document.getElementById("updated").textContent=
+"Repository data loaded: "+DATA.generated_at;
+}
+
+function renderTasks(){
+const q=document.getElementById("search").value.toLowerCase();
+const m=document.getElementById("milestoneFilter").value;
+const a=document.getElementById("authorityFilter").value;
+const s=document.getElementById("statusFilter").value;
+
+const rows=DATA.tasks.filter(t=>{
+const hay=[t.id,t.title,t.description,t.workstream,t.milestone_id]
+.join(" ").toLowerCase();
+return (!q||hay.includes(q)) &&
+(!m||t.milestone_id===m) &&
+(!a||t.authority===a) &&
+(!s||t.status===s);
+});
+
+rows.sort((x, y) =>
+x.milestone_id.localeCompare(y.milestone_id, undefined, {numeric: true}) ||
+x.id.localeCompare(y.id, undefined, {numeric: true})
+);
+
+document.getElementById("tasks").innerHTML=rows.map(t=>`
+<tr>
+<td class="id">${esc(t.id)}</td>
+<td><b>${esc(t.title)}</b>
+<div class="muted">${esc(t.workstream)}</div>
+${t.record_kind==="GROUPED_SUMMARY"?
+'<span class="pill">GROUPED SUMMARY</span>':""}
+</td>
+<td>${esc(t.milestone_id)}</td>
+<td><span class="pill ${t.authority==="APPROVED"?
+"approved":"proposed"}">${esc(t.authority)}</span></td>
+<td>${esc(displayStatus(t.status))}</td>
+<td>${esc(t.priority)}</td>
+<td>${details(t)}</td>
+</tr>`).join("") ||
+'<tr><td colspan="7">No matching tasks</td></tr>';
+
+document.getElementById("resultCount").textContent=
+`Showing ${rows.length} of ${DATA.tasks.length} records`;
+}
+
+async function init(){
+try{
+const response=await fetch("/api/board",{cache:"no-store"});
+if(!response.ok)throw new Error("API HTTP "+response.status);
+DATA=await response.json();
+render();
+}catch(e){
+document.getElementById("error").textContent=
+"Dashboard loading error: "+e.message;
+}
+}
+
+["search","milestoneFilter","authorityFilter","statusFilter"]
+.forEach(id=>document.getElementById(id).addEventListener(
+id==="search"?"input":"change",()=>DATA&&renderTasks()
+));
+
+init();
+</script>
+</body>
+</html>

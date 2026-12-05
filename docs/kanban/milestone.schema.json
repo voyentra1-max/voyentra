@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voyentra.local/schemas/kanban-milestone.schema.json",
+  "title": "Voyentra Kanban Milestone",
+  "description": "Validated milestone record with separate execution status and approval authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "authority",
+    "status",
+    "status_source",
+    "execution_gate",
+    "description"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^M[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "authority": {
+      "type": "string",
+      "enum": [
+        "APPROVED",
+        "PROPOSED"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "IN_REVIEW",
+        "COMPLETE",
+        "DEFERRED",
+        "CANCELLED"
+      ]
+    },
+    "status_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_gate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authority": {
+            "const": "PROPOSED"
+          }
+        },
+        "required": [
+          "authority"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "NOT_STARTED"
+          }
+        }
+      }
+    }
+  ]
+}

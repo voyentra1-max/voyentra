@@ -11,7 +11,7 @@
     "@biomejs/biome": "2.6.9"
   },
   "scripts": {
-    "check:api": "uv lock --check && uv run pytest && uv run ruff check apps/api tests && uv run ruff format --check apps/api tests && uv run mypy apps/api",
+    "check:api": "uv lock --check && uv run pytest && uv run ruff check apps/api tests scripts/launch_kanban_dashboard.py && uv run ruff format --check apps/api tests scripts/launch_kanban_dashboard.py && uv run mypy apps/api && uv run python tools/validate_kanban.py && uv run python tools/validate_kanban_transition.py --mode post-transition --repo .",
     "check:web": "pnpm --filter web run lint && pnpm --filter web run typecheck && pnpm --filter web run test:env && pnpm --filter web run build"
   }
 }

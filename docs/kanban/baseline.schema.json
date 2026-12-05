@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voyentra.local/schemas/baseline.schema.json",
+  "title": "Voyentra Kanban Baseline Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "baseline_id",
+    "schema_version",
+    "baseline_type",
+    "established_at",
+    "established_by",
+    "approval_reference",
+    "migration_reference",
+    "source_git_reference",
+    "record_counts",
+    "files",
+    "generator",
+    "validator",
+    "history_initial_state"
+  ],
+  "properties": {
+    "baseline_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "baseline_type": {
+      "const": "INITIAL_CANONICAL_KANBAN_SNAPSHOT"
+    },
+    "established_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "established_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "migration_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_git_reference": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40,64}$"
+    },
+    "record_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tasks",
+        "milestones"
+      ],
+      "properties": {
+        "tasks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "milestones": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "source_sha256"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "validator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "source_sha256"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "history_initial_state": {
+      "const": "ZERO_BYTE_FILE_AT_BASELINE_CREATION"
+    }
+  }
+}
