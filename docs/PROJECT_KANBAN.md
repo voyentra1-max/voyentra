@@ -150,7 +150,7 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.07 | CI/CD pipeline | In Progress | GitHub Actions quality checks and a Cloudflare Pages static preview from `main` are operational. The application backend and its controlled Production deployment safeguards remain pending. |
 | M2.08 | Automated testing | In Progress | Initial API health integration test exists; broader test coverage remains pending. |
 | M2.09 | Secrets management | In Progress | Initial handling policy recorded; local `.env` is ignored and mode `600`, and the static site has no secret requirements. Select and verify server-side secret storage when a backend feature is approved. |
-| M2.10 | Database migrations and backups | Not Started | Establish migration workflow, backup policy and tested restoration procedures. |
+| M2.10 | Database migrations and backups | In Progress | Initial migration and recovery policy recorded. No migration configuration, Production database, backup schedule, or restore rehearsal exists yet. |
 | M2.11 | Versioning and release management | Not Started | Define versioning, release artifacts, release notes and traceability. |
 | M2.12 | Rollback procedures | Not Started | Define and verify application and database recovery/rollback procedures. |
 | M2.13 | Monitoring and alerts | Not Started | Define health monitoring, logs, metrics, alerting and incident visibility. |

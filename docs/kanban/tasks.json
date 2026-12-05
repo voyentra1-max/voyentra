@@ -347,7 +347,7 @@
       "title": "Database migrations and backups",
       "description": "Complete and maintain the repository workstream for database migrations and backups in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.05",
@@ -363,6 +363,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/development/DATABASE_MIGRATIONS_AND_BACKUPS.md",
+          "description": "Initial migration, backup, and recovery policy recorded; no application migrations or Production database/restore workflow is claimed."
         }
       ],
       "source": {
@@ -372,7 +377,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "The initial no-cost workflow and current limitations are recorded in docs/development/DATABASE_MIGRATIONS_AND_BACKUPS.md. Alembic is a dependency, but no migration config/revisions or database persistence integration exists. The local Compose volume is persistent storage, not an independent backup. Production backup and restore implementation waits for an approved database service."
     },
     {
       "id": "M2.11",
