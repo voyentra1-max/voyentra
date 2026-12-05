@@ -84,10 +84,10 @@ Milestone completion is never inferred automatically.
 </select>
 <select id="statusFilter">
 <option value="">All statuses</option>
-<option>COMPLETE</option>
-<option>OPERATIONAL</option>
-<option>IN_PROGRESS</option>
-<option>NOT_STARTED</option>
+<option value="COMPLETE">Complete</option>
+<option value="IN_PROGRESS">In progress</option>
+<option value="NOT_STARTED">Open (not started)</option>
+<option value="OPERATIONAL">Operational</option>
 </select>
 </div>
 
@@ -153,12 +153,26 @@ return `<details><summary>View details</summary>
 ).join("")}</div></details>`;
 }
 
+function displayStatus(status){
+const labels={
+COMPLETE:"Complete",
+IN_PROGRESS:"In progress",
+NOT_STARTED:"Open",
+OPERATIONAL:"Operational"
+};
+return labels[status] || status;
+}
+
 function render(){
 const c=DATA.counts;
+const taskStatusCount=status=>DATA.tasks.filter(t=>t.status===status).length;
 
 document.getElementById("stats").innerHTML=[
 stat("Milestones",c.milestones),
 stat("Task records",c.tasks),
+stat("Complete",taskStatusCount("COMPLETE")),
+stat("In progress",taskStatusCount("IN_PROGRESS")),
+stat("Open (not started)",taskStatusCount("NOT_STARTED")),
 stat("Approved records",c.approved),
 stat("Proposed records",c.proposed),
 stat("Legacy references",c.legacy)
@@ -234,7 +248,7 @@ ${t.record_kind==="GROUPED_SUMMARY"?
 <td>${esc(t.milestone_id)}</td>
 <td><span class="pill ${t.authority==="APPROVED"?
 "approved":"proposed"}">${esc(t.authority)}</span></td>
-<td>${esc(t.status)}</td>
+<td>${esc(displayStatus(t.status))}</td>
 <td>${esc(t.priority)}</td>
 <td>${details(t)}</td>
 </tr>`).join("") ||
