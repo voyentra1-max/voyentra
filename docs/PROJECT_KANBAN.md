@@ -151,11 +151,11 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.08 | Automated testing | In Progress | Initial API health integration test exists; broader test coverage remains pending. |
 | M2.09 | Secrets management | In Progress | Initial handling policy recorded; local `.env` is ignored and mode `600`, and the static site has no secret requirements. Select and verify server-side secret storage when a backend feature is approved. |
 | M2.10 | Database migrations and backups | In Progress | Initial migration and recovery policy recorded. No migration configuration, Production database, backup schedule, or restore rehearsal exists yet. |
-| M2.11 | Versioning and release management | Not Started | Define versioning, release artifacts, release notes and traceability. |
+| M2.11 | Versioning and release management | In Progress | Initial source-release policy is documented; no tagged product release or Production release workflow exists yet. |
 | M2.12 | Rollback procedures | Not Started | Define and verify application and database recovery/rollback procedures. |
 | M2.13 | Monitoring and alerts | Not Started | Define health monitoring, logs, metrics, alerting and incident visibility. |
 | M2.14 | Dependency and security updates | Complete | Configuration is merged; Dependabot created five update PRs. PR #12 was merged after its required checks passed; PRs #13–#16 remain open for normal review. |
-| M2.15 | AI configuration versioning | Not Started | Establish versioning and traceability for prompts, models and tool configurations. |
+| M2.15 | AI configuration versioning | In Progress | Initial policy is documented; runtime manifests, immutable ID enforcement and execution traceability await an approved AI capability. |
 | M2.16 | Technical documentation and handover | Not Started | Complete operational documentation and milestone handover. |
 
 ### M2.06 — Environment separation subtasks
