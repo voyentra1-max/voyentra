@@ -1,0 +1,66 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    groups:
+      python-non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:20"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    groups:
+      javascript-non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: docker
+    directory: "/infra/docker"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:40"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    groups:
+      docker-non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "02:40"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    groups:
+      compose-non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "03:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
