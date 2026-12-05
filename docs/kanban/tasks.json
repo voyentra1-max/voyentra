@@ -502,7 +502,7 @@
       "title": "AI configuration versioning",
       "description": "Complete and maintain the repository workstream for ai configuration versioning in accordance with the canonical project tracker.",
       "priority": "MEDIUM",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.02",
@@ -518,6 +518,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/development/AI_CONFIGURATION_VERSIONING.md",
+          "description": "Initial operating policy defines immutable configuration IDs, promotion, audit traceability, and rollback expectations."
         }
       ],
       "source": {
@@ -527,7 +532,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Initial repository policy is documented. Runtime configuration manifests, immutable ID enforcement, AI-specific tests, execution audit metadata, and rollback verification remain for the first approved AI capability; see docs/development/AI_CONFIGURATION_VERSIONING.md."
     },
     {
       "id": "M2.16",
