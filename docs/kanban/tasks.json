@@ -1656,7 +1656,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Current OS and workstation baseline checks recorded."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1684,7 +1690,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Current LUKS-backed root and project workspace mounts verified."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1712,7 +1724,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Installed engineering toolchain versions recorded."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1740,7 +1758,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Docker Engine and Compose availability verified."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1768,7 +1792,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "UFW and unattended-upgrades service states and firewall defaults recorded."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1796,7 +1826,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Fresh external Restic snapshot, repository check, and representative restore verified; scheduled monitoring remains deferred."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
@@ -1824,7 +1860,13 @@
         "Security, privacy and operational requirements are addressed.",
         "The deliverable is reviewed and approved before completion."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M1-workstation-review-2026-12-06.md",
+          "description": "Consolidated M1 review and future follow-ups recorded."
+        }
+      ],
       "source": {
         "document": "docs/PROJECT_KANBAN.md",
         "reference_type": "CANONICAL_TRACKER",
