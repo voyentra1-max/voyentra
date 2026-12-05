@@ -20,14 +20,18 @@
 
 
 
+
+
+
+
 - **Document status:** Canonical — generated from structured registers
 - **Owner:** Project Owner / Principal Technology Architect
 - **Original tracker revision date:** 3 December 2026
-- **Canonical tracker generated:** 2026-12-05T20:19:54Z
+- **Canonical tracker generated:** 2026-12-05T20:26:38Z
 - **Canonical authority:** `docs/kanban/tasks.json` and `docs/kanban/milestones.json` are canonical; this Markdown file is generated output.
-- **Source Git HEAD:** `a2c3637a2cfeacb7e11b778c46e2fdd5a33b8696`
-- **Source Markdown SHA-256:** `67dbdc71081a1ea07387ee95eab451306269949b52dca18771a20942a84ef70c`
-- **Canonical task register SHA-256:** `360c72c02a4be5553723ccddf9fd1b442f1c0f787e227b5c2c11356fc2ede3a7`
+- **Source Git HEAD:** `654426b2799057b598cb6fb58ceab66cb74ced5f`
+- **Source Markdown SHA-256:** `2f814e2ccce10f2bb6b67ba5d7974de5d261c8918e7141c49922350b55611566`
+- **Canonical task register SHA-256:** `4383d9c21efc5c7b257867f30378eff74349a80b815cc09448629e875c1fac21`
 - **Canonical milestone register SHA-256:** `ed2f80f5f4595df154aed6b0369d078e8ccb8f4f85df0de885ebaf28fe72200f`
 
 ## 1. Project Delivery Rules

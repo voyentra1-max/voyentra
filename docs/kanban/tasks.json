@@ -267,6 +267,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.08-test-baseline-2026-12-06.md",
+          "description": "21-test baseline, API coverage gate, static checks, and deferred test plan recorded."
         }
       ],
       "source": {
@@ -276,7 +281,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Testing foundation established: 21 tests pass and API coverage is 100% across the current 35 statements, with a 90% CI floor. Product/domain tests remain future work as features are implemented; see docs/development/TESTING_STRATEGY.md."
     },
     {
       "id": "M2.09",
