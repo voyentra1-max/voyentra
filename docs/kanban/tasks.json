@@ -468,7 +468,7 @@
       "title": "Dependency and security updates",
       "description": "Complete and maintain the repository workstream for dependency and security updates in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.03",
@@ -484,6 +484,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md",
+          "description": "Dependabot configuration and GitHub vulnerability/security update settings readback recorded; first scheduled update remains pending."
         }
       ],
       "source": {
@@ -493,7 +498,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions updates are configured; GitHub vulnerability alerts and Dependabot security updates are enabled. M2.14 remains in progress until configuration is merged and a Dependabot update run or pull request is verified. See docs/development/DEPENDENCY_UPDATES.md."
     },
     {
       "id": "M2.15",
