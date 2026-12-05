@@ -364,7 +364,7 @@
       "title": "Versioning and release management",
       "description": "Complete and maintain the repository workstream for versioning and release management in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.04",
@@ -380,6 +380,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.11-release-policy-2026-12-06.md",
+          "description": "Initial source-release policy and current no-release boundary recorded."
         }
       ],
       "source": {
@@ -389,7 +394,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Initial source release policy is documented, but the repository has no tagged product release or Production release workflow yet. M2.11 remains in progress until a tagged release and its metadata are verified; see docs/development/RELEASE_MANAGEMENT.md."
     },
     {
       "id": "M2.12",
