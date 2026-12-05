@@ -1,0 +1,328 @@
+{
+  "project": "VOYENTRA",
+  "version": "1.0",
+  "last_updated": "2026-12-04",
+  "source_note": "Initial milestone-level baseline. Reconcile detailed task IDs and statuses against docs/PROJECT_KANBAN.md before treating this as authoritative.",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Workstation & Infrastructure",
+      "status": "COMPLETE",
+      "tasks": [
+        {
+          "id": "M1.01",
+          "title": "Ubuntu workstation and baseline configuration",
+          "status": "COMPLETE"
+        },
+        {
+          "id": "M1.02",
+          "title": "Encrypted storage, workspace and permissions",
+          "status": "COMPLETE"
+        },
+        {
+          "id": "M1.03",
+          "title": "Git, Docker, Python and Node toolchain",
+          "status": "COMPLETE"
+        },
+        {
+          "id": "M1.04",
+          "title": "Firewall, security updates and NVIDIA validation",
+          "status": "COMPLETE"
+        },
+        {
+          "id": "M1.05",
+          "title": "Restic backups, retention and recovery validation",
+          "status": "COMPLETE"
+        },
+        {
+          "id": "M1.06",
+          "title": "Reboot, mount and system health validation",
+          "status": "COMPLETE"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Business Discovery, Product Definition & Engineering Foundation",
+      "status": "IN_PROGRESS",
+      "tasks": [
+        {
+          "id": "M2.BA",
+          "title": "Business analysis planning, stakeholders and requirements governance",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2.BIZ",
+          "title": "Business strategy, market, customer segments and MVP definition",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2.TRAVEL",
+          "title": "Travel agency operating model and end-to-end customer journey",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2.REQ",
+          "title": "Elicitation, BRD, SRS, user stories and traceability",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2.PROD",
+          "title": "Product capabilities, UX journeys and solution definition",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2.ARCH",
+          "title": "Architecture, security, data and engineering governance",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "M2.CODE",
+          "title": "Repository, environments, CI/CD, secrets, tests and release foundation",
+          "status": "IN_PROGRESS"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Core Platform & Product Development",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M3.01",
+          "title": "Core application, API and domain modules",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3.02",
+          "title": "Identity, customer and traveller profiles",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3.03",
+          "title": "Enquiry, trip requirements and itinerary management",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3.04",
+          "title": "Quotation, pricing, fees, tax and currency foundations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3.05",
+          "title": "Booking, payment and administration foundations",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Agentic AI Architecture & Governance",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M4.01",
+          "title": "Agent orchestrator and specialist research agents",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M4.02",
+          "title": "Recommendations and supplier ranking",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M4.03",
+          "title": "Evidence, factuality, evaluations and human approval",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M4.04",
+          "title": "AI security, prompt-injection defence, versioning and cost controls",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Supplier Integrations & Booking Operations",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M5.01",
+          "title": "Supplier discovery, due diligence and agreements",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M5.02",
+          "title": "Supplier adapters and product integrations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M5.03",
+          "title": "Availability, price verification and booking confirmation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M5.04",
+          "title": "Changes, cancellations, refunds and partial-failure recovery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M5.05",
+          "title": "Supplier settlements, commissions and reconciliation",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Business, Legal, Finance & Compliance",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M6.01",
+          "title": "Company governance, licensing and regulatory assessment",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6.02",
+          "title": "Customer, supplier, privacy and liability contracts/policies",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6.03",
+          "title": "GST, tax, invoicing and accounting model",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6.04",
+          "title": "Payments, refunds, reconciliation, fraud and chargebacks",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6.05",
+          "title": "Budget, unit economics, insurance and business continuity",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "Website, UX & Customer Experience",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M7.01",
+          "title": "Brand, responsive website and design system",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M7.02",
+          "title": "Enquiry, onboarding, quote comparison and approval journey",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M7.03",
+          "title": "Payment, confirmation, trip dashboard and travel documents",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M7.04",
+          "title": "Notifications, support, complaints and post-trip feedback",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "name": "Quality Engineering, Security & Validation",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M8.01",
+          "title": "Test strategy, test data and requirements traceability",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M8.02",
+          "title": "Automated unit, integration, API, contract and E2E tests",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M8.03",
+          "title": "Security, privacy, vulnerability and penetration validation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M8.04",
+          "title": "Performance, resilience, AI and booking/payment failure tests",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M8.05",
+          "title": "UAT, backup restoration and release sign-off",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "name": "Production Readiness, Controlled Pilot & Launch",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M9.01",
+          "title": "Production infrastructure, domain, TLS, secrets and database",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M9.02",
+          "title": "Monitoring, backup, runbooks, legal and supplier readiness",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M9.03",
+          "title": "Internal and controlled customer pilot",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M9.04",
+          "title": "Go/no-go review, phased launch and post-launch review",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Production Operations, Maintenance & Evolution",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M10.01",
+          "title": "Monitoring, incidents, SLOs and root-cause analysis",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M10.02",
+          "title": "Patching, vulnerability remediation and technical debt",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M10.03",
+          "title": "Customer, supplier, booking, payment and refund operations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M10.04",
+          "title": "Business KPIs, AI quality, costs and continuous improvement",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M10.05",
+          "title": "Business continuity, data lifecycle and decommissioning",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ]
+}
