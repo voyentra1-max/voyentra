@@ -227,6 +227,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.07-ci-run-47562510686.md",
+          "description": "Hosted backend and frontend CI jobs passed in GitHub Actions run 47562510686."
         }
       ],
       "source": {
