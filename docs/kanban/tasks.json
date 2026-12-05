@@ -196,7 +196,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.06-low-cost-static-launch-2026-12-06.md",
-          "description": "Static site export builds successfully; production application infrastructure and runtime isolation remain unprovisioned."
+          "description": "Cloudflare Pages static preview is live; production application infrastructure and runtime isolation remain unprovisioned."
         }
       ],
       "source": {
@@ -207,7 +207,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "The current brochure page builds as static content and has a zero-monthly-hosting-cost Cloudflare Pages path. Production API/database infrastructure and DEV/PROD runtime isolation remain unprovisioned; see docs/development/LOW_COST_LAUNCH.md."
+      "notes": "The informational brochure page is live at https://voyentra.pages.dev/ on Cloudflare Pages. Production API/database infrastructure and DEV/PROD runtime isolation remain unprovisioned; see docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.07",
@@ -247,7 +247,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.07-static-launch-path-2026-12-06.md",
-          "description": "Static export build and low-cost hosting path are documented; no public deployment or application backend was activated."
+          "description": "Initial Cloudflare Pages deployment from main is verified; backend, transactional services, and controlled production safeguards remain deferred."
         }
       ],
       "source": {
@@ -258,7 +258,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "CI quality jobs and main branch protection remain operational. A static export path for the informational page is verified but has not been deployed; the production API, database, transactional services, and their safeguards remain deferred. See docs/development/LOW_COST_LAUNCH.md."
+      "notes": "CI quality jobs and main branch protection remain operational, and the informational static page is live on Cloudflare Pages. Follow-up automatic deployments and pull-request previews are not yet verified; the production API, database, and transactional services remain deferred. See docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.08",

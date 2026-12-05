@@ -146,8 +146,8 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.03 | Coding standards and tooling | Complete | Backend/frontend standards and quality-check entry points established. |
 | M2.04 | Branching and pull requests | Operational | Feature-branch and PR workflow documented. Native branch protection is unavailable under the current private-repository plan. |
 | M2.05 | Docker development workflow | Complete | Local API, web and PostgreSQL services, persistence, health checks and hot reload verified. |
-| M2.06 | Environment separation | In Progress | Two-environment policy and backend/frontend configuration complete; Development isolation validated and operational controls documented. Production infrastructure, deployment and runtime isolation remain pending. |
-| M2.07 | CI/CD pipeline | In Progress | Initial GitHub Actions quality-check workflow operational; controlled Production deployment remains pending. |
+| M2.06 | Environment separation | In Progress | Two-environment policy and backend/frontend configuration complete; Development isolation validated. The informational static page is live on Cloudflare Pages; Production application infrastructure and runtime isolation remain pending. |
+| M2.07 | CI/CD pipeline | In Progress | GitHub Actions quality checks and a Cloudflare Pages static preview from `main` are operational. The application backend and its controlled Production deployment safeguards remain pending. |
 | M2.08 | Automated testing | In Progress | Initial API health integration test exists; broader test coverage remains pending. |
 | M2.09 | Secrets management | Not Started | Establish secure Development and Production secret handling. |
 | M2.10 | Database migrations and backups | Not Started | Establish migration workflow, backup policy and tested restoration procedures. |
