@@ -147,14 +147,14 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.04 | Branching and pull requests | Operational | Feature-branch and PR workflow documented. Native branch protection is unavailable under the current private-repository plan. |
 | M2.05 | Docker development workflow | Complete | Local API, web and PostgreSQL services, persistence, health checks and hot reload verified. |
 | M2.06 | Environment separation | In Progress | Two-environment policy and backend/frontend configuration complete; Development isolation validated. The informational static page is live on Cloudflare Pages; Production application infrastructure and runtime isolation remain pending. |
-| M2.07 | CI/CD pipeline | In Progress | GitHub Actions quality checks and a Cloudflare Pages static preview from `main` are operational. The application backend and its controlled Production deployment safeguards remain pending. |
+| M2.07 | CI/CD pipeline | In Progress | GitHub Actions quality checks and the Cloudflare Pages static site are operational; PR #14 preview passed. Automatic production redeployment after later main merges, the application backend, and its controlled Production safeguards remain pending verification. |
 | M2.08 | Automated testing | In Progress | Initial API health integration test exists; broader test coverage remains pending. |
 | M2.09 | Secrets management | In Progress | Initial handling policy recorded; local `.env` is ignored and mode `600`, and the static site has no secret requirements. Select and verify server-side secret storage when a backend feature is approved. |
 | M2.10 | Database migrations and backups | In Progress | Initial migration and recovery policy recorded. No migration configuration, Production database, backup schedule, or restore rehearsal exists yet. |
 | M2.11 | Versioning and release management | In Progress | Initial source-release policy is documented; no tagged product release or Production release workflow exists yet. |
 | M2.12 | Rollback procedures | Not Started | Define and verify application and database recovery/rollback procedures. |
 | M2.13 | Monitoring and alerts | Not Started | Define health monitoring, logs, metrics, alerting and incident visibility. |
-| M2.14 | Dependency and security updates | Complete | Configuration is merged; Dependabot created five update PRs. PRs #12, #15 and #16 were merged after required checks passed; PRs #13 and #14 remain open for review. |
+| M2.14 | Dependency and security updates | Complete | Configuration is merged; Dependabot created five update PRs. PRs #12, #14, #15 and #16 were merged after required checks passed. PR #13 (PostgreSQL 18 to 19) remains open pending a verified major-version migration plan. |
 | M2.15 | AI configuration versioning | In Progress | Initial policy is documented; runtime manifests, immutable ID enforcement and execution traceability await an approved AI capability. |
 | M2.16 | Technical documentation and handover | Not Started | Complete operational documentation and milestone handover. |
 
