@@ -154,7 +154,7 @@ The external WD Elements backup drive is protected operationally. Do not modify 
 | M2.11 | Versioning and release management | Not Started | Define versioning, release artifacts, release notes and traceability. |
 | M2.12 | Rollback procedures | Not Started | Define and verify application and database recovery/rollback procedures. |
 | M2.13 | Monitoring and alerts | Not Started | Define health monitoring, logs, metrics, alerting and incident visibility. |
-| M2.14 | Dependency and security updates | Not Started | Establish dependency review, vulnerability handling and update automation. |
+| M2.14 | Dependency and security updates | Complete | Configuration is merged; five Dependabot update PRs were created and both required CI checks pass on each. PR review and merge remain normal ongoing maintenance. |
 | M2.15 | AI configuration versioning | Not Started | Establish versioning and traceability for prompts, models and tool configurations. |
 | M2.16 | Technical documentation and handover | Not Started | Complete operational documentation and milestone handover. |
 

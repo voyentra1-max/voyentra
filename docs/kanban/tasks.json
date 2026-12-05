@@ -497,7 +497,7 @@
       "title": "Dependency and security updates",
       "description": "Complete and maintain the repository workstream for dependency and security updates in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETE",
       "authority": "APPROVED",
       "dependencies": [
         "M2.03",
@@ -517,7 +517,7 @@
         {
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md",
-          "description": "Dependabot configuration and GitHub vulnerability/security update settings readback recorded; first scheduled update remains pending."
+          "description": "Dependabot config and security settings are verified; first update run created five ecosystem PRs and both required CI checks pass on all five."
         }
       ],
       "source": {
@@ -528,7 +528,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "Weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions updates are configured; GitHub vulnerability alerts and Dependabot security updates are enabled. M2.14 remains in progress until configuration is merged and a Dependabot update run or pull request is verified. See docs/development/DEPENDENCY_UPDATES.md."
+      "notes": "The weekly uv, pnpm, Docker, Docker Compose, and GitHub Actions update configuration is merged to main; vulnerability alerts and Dependabot security updates are enabled. The first update run created PRs #12–#16, and backend/frontend required CI checks pass on all five. Human review and merge of individual updates remain ongoing operations; auto-merge is disabled. See docs/kanban/evidence/M2.14-dependency-updates-2026-12-06.md."
     },
     {
       "id": "M2.15",
