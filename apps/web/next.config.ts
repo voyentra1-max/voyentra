@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
+const staticExport = process.env.VOYENTRA_STATIC_EXPORT === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(staticExport
+    ? { output: "export" }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+      }),
   turbopack: {
     rules: {
       "*.css": {

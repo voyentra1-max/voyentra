@@ -192,6 +192,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.06-low-cost-static-launch-2026-12-06.md",
+          "description": "Static site export builds successfully; production application infrastructure and runtime isolation remain unprovisioned."
         }
       ],
       "source": {
@@ -201,7 +206,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "The current brochure page builds as static content and has a zero-monthly-hosting-cost Cloudflare Pages path. Production API/database infrastructure and DEV/PROD runtime isolation remain unprovisioned; see docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.07",
@@ -237,6 +243,11 @@
           "type": "DOCUMENT",
           "reference": "docs/kanban/evidence/M2.07-main-branch-protection-2026-12-06.md",
           "description": "Hosted CI passed and active main branch protections were verified."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.07-static-launch-path-2026-12-06.md",
+          "description": "Static export build and low-cost hosting path are documented; no public deployment or application backend was activated."
         }
       ],
       "source": {
@@ -247,7 +258,7 @@
       "owner": null,
       "target_date": null,
       "record_kind": "TASK",
-      "notes": "CI quality jobs and main branch protection are operational and verified. Controlled Production deployment and related operational safeguards remain deferred; see docs/kanban/evidence/M2.07-main-branch-protection-2026-12-06.md."
+      "notes": "CI quality jobs and main branch protection remain operational. A static export path for the informational page is verified but has not been deployed; the production API, database, transactional services, and their safeguards remain deferred. See docs/development/LOW_COST_LAUNCH.md."
     },
     {
       "id": "M2.08",
@@ -364,7 +375,7 @@
       "title": "Versioning and release management",
       "description": "Complete and maintain the repository workstream for versioning and release management in accordance with the canonical project tracker.",
       "priority": "HIGH",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "authority": "APPROVED",
       "dependencies": [
         "M2.04",
@@ -380,6 +391,11 @@
           "type": "DOCUMENT",
           "reference": "docs/PROJECT_KANBAN.md",
           "description": "Canonical tracker records this task and its current status."
+        },
+        {
+          "type": "DOCUMENT",
+          "reference": "docs/kanban/evidence/M2.11-release-policy-2026-12-06.md",
+          "description": "Initial source-release policy and current no-release boundary recorded."
         }
       ],
       "source": {
@@ -389,7 +405,8 @@
       },
       "owner": null,
       "target_date": null,
-      "record_kind": "TASK"
+      "record_kind": "TASK",
+      "notes": "Initial source release policy is documented, but the repository has no tagged product release or Production release workflow yet. M2.11 remains in progress until a tagged release and its metadata are verified; see docs/development/RELEASE_MANAGEMENT.md."
     },
     {
       "id": "M2.12",
